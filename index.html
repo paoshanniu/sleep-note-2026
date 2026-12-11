@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>睡个好觉 · 科学睡眠行动报告</title>
+<style>
+:root {
+  --primary: #2563eb;
+  --primary-light: rgba(37,99,235,0.7);
+  --primary-dark: #1d4ed8;
+  --secondary: #7c3aed;
+  --accent: #0891b2;
+  --error: #dc2626;
+  --bg-main: #f0f4f8;
+  --card-bg-r: 255;
+  --card-bg-g: 255;
+  --card-bg-b: 255;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: rgba(15,23,42,0.6);
+  --border-color: rgba(37,99,235,0.3);
+  --border-hover: rgba(37,99,235,0.65);
+  --glow-color: rgba(37,99,235,0.15);
+  --glass-blur: 20px;
+  --card-radius: 20px;
+  --card-opacity: 0.95;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; color: var(--text-secondary); background: var(--bg-main); line-height: 1.8; overflow-x: hidden; min-height: 100vh; }
+p, li, td { color: var(--text-secondary); }
+h1, h2, h3, h4 { color: var(--text-primary); }
+a { color: var(--primary); text-decoration: none; }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+.glass-card {
+  background: rgba(var(--card-bg-r), var(--card-bg-g), var(--card-bg-b), var(--card-opacity));
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--card-radius);
+  padding: 32px;
+  margin: 24px 0;
+  border: 1.5px solid var(--border-color);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  page-break-inside: avoid;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+.glass-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 30px var(--glow-color), 0 15px 40px rgba(0,0,0,0.1);
+  transform: translateY(-5px);
+}
+.card-success { border-left: 4px solid #059669; }
+.card-info { border-left: 4px solid var(--primary); }
+.card-purple { border-left: 4px solid var(--secondary); }
+.glass-card p { color: var(--text-secondary); line-height: 1.9; margin-bottom: 12px; }
+.glass-card li { color: var(--text-secondary); margin-bottom: 6px; }
+.glass-card strong { color: var(--text-primary); }
+.glass-card h3 { color: var(--text-primary); font-size: 20px; margin-bottom: 16px; }
+
+.hero {
+  text-align: center;
+  padding: 80px 50px;
+  background: rgba(var(--card-bg-r), var(--card-bg-g), var(--card-bg-b), 0.95);
+  border-radius: 28px;
+  margin-bottom: 50px;
+  border: 2px solid var(--border-color);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  animation: heroAppear 1s ease-out;
+}
+@keyframes heroAppear { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.hero h1 { font-size: 48px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+.hero .subtitle { font-size: 22px; color: var(--text-muted); margin-bottom: 24px; }
+.hero .meta { font-size: 14px; color: var(--text-muted); }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin: 50px 0; }
+.stat-card {
+  background: rgba(var(--card-bg-r), var(--card-bg-g), var(--card-bg-b), var(--card-opacity));
+  backdrop-filter: blur(var(--glass-blur));
+  border-radius: var(--card-radius);
+  padding: 30px;
+  text-align: center;
+  border: 1.5px solid var(--border-color);
+  transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.stat-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 0 30px var(--glow-color), 0 20px 30px rgba(0,0,0,0.1); }
+.stat-card .number { font-size: 48px; font-weight: 700; color: var(--primary); }
+.stat-card .label { font-size: 14px; color: var(--text-muted); margin-top: 12px; }
+
+.section { margin: 60px 0; }
+.section h2 { font-size: 30px; font-weight: 700; color: var(--text-primary); margin-bottom: 28px; padding-bottom: 14px; border-bottom: 2px solid var(--border-color); display: inline-block; }
+.section h3 { font-size: 22px; font-weight: 600; color: var(--text-primary); margin: 28px 0 14px; }
+
+table { width: 100%; border-collapse: collapse; background: rgba(var(--card-bg-r), var(--card-bg-g), var(--card-bg-b), var(--card-opacity)); backdrop-filter: blur(10px); border-radius: var(--card-radius); overflow: hidden; margin: 20px 0; border: 1.5px solid var(--border-color); }
+th { background: rgba(37,99,235,0.08); color: var(--text-primary); padding: 16px 18px; text-align: left; font-weight: 600; border-bottom: 2px solid var(--border-color); }
+td { padding: 14px 18px; border-bottom: 1px solid rgba(37,99,235,0.1); color: var(--text-secondary); }
+tr:hover td { background: rgba(37,99,235,0.03); }
+
+.animate-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+
+.theme-toggle {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 100;
+}
+.theme-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-color);
+  background: rgba(255,255,255,0.92);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(15,23,42,0.12);
+  transition: all .25s ease;
+}
+.theme-fab:hover { color: var(--primary); border-color: var(--primary); transform: translateY(-2px); }
+.swatches {
+  display: none;
+  grid-template-columns: repeat(4, 24px);
+  gap: 9px;
+  padding: 13px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(15,23,42,0.15);
+  border: 1px solid var(--border-color);
+}
+.theme-toggle.open .swatches { display: grid; }
+.theme-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.9);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+.theme-btn:hover { transform: scale(1.18); }
+.theme-btn.active { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.18); }
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(37,99,235,0.3);
+}
+.export-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(37,99,235,0.4); }
+
+.footer { text-align: center; padding: 40px 0; color: var(--text-muted); font-size: 14px; border-top: 1px solid var(--border-color); margin-top: 60px; }
+
+@media (max-width: 768px) {
+  .container { padding: 20px 15px; }
+  .hero { padding: 50px 20px; }
+  .hero h1 { font-size: 32px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media print {
+  .theme-toggle { display: none !important; }
+  .export-btn { display: none !important; }
+  .animate-on-scroll { opacity: 1 !important; transform: none !important; }
+  .section h2, .section h3 { page-break-after: avoid; break-after: avoid; }
+  .glass-card { page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  .glass-card { backdrop-filter: none; background: white; border: 1px solid #e5e7eb; }
+  body { background: white; color: #1f2937; }
+  .hero { background: #f8fafc; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="hero animate-on-scroll">
+  <h1>睡个好觉</h1>
+  <div class="subtitle">从三张网友讨论截图，到一套能执行的 14 天方案</div>
+  <div class="meta">2026-12-11 · 基于公开讨论截图 + 睡眠医学共识（CBT-I / AASM）· 非医疗诊断</div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card animate-on-scroll"><div class="number">7–9h</div><div class="label">成人推荐睡眠时长</div></div>
+  <div class="stat-card animate-on-scroll"><div class="number">90min</div><div class="label">一个完整睡眠周期</div></div>
+  <div class="stat-card animate-on-scroll"><div class="number">20min</div><div class="label">醒后离床的阈值</div></div>
+  <div class="stat-card animate-on-scroll"><div class="number">14天</div><div class="label">行为实验的最小周期</div></div>
+</div>
+
+<div class="glass-card card-info animate-on-scroll">
+  <h3>阅读说明</h3>
+  <p>你不在这个帖子里，所以这份报告<strong>不对任何个人下诊断</strong>。它做三件事：把帖子里 3 位网友的经验拆开、和睡眠医学的证据对一遍、再给一套可以照着做的框架。你可以拿它当「对号入座 + 自查 + 行动」的工具。</p>
+  <p>截图里那位楼主的核心诉求是：<strong>每天 3 点多醒，半夜还要再醒 1–2 次，怎么办？</strong>下面的分析都围绕这个场景展开。</p>
+</div>
+
+<!-- ============ 01 ============ -->
+<div class="section animate-on-scroll">
+  <h2>01 · 结论先行</h2>
+
+  <div class="glass-card">
+    <p>「每天 3 点多醒 + 半夜再醒一两次」，在睡眠医学里对应的是<strong>睡眠维持困难（sleep maintenance insomnia）</strong>，和「躺下睡不着」是两件事，干预重点也不同。先把五个判断放这儿：</p>
+    <ul>
+      <li><strong>3 点醒有生理基础，不全是心理问题。</strong>深睡集中在前半夜，到凌晨 3 点基本用完；后半夜以浅睡和 REM 为主，本来就「更容易被叫醒」。</li>
+      <li><strong>把它变成慢性失眠的，不是「醒」，而是「醒之后的动作」。</strong>看表 → 算还剩几小时 → 焦虑 → 更睡不着，这个循环叫「维持因素」。</li>
+      <li><strong>目标不是一夜不醒，而是醒了 20 分钟内能睡回去。</strong>正常人一夜也有 2–6 次微觉醒，只是多数不记得。</li>
+      <li><strong>最有效的不是褪黑素，是 CBT-I（失眠认知行为治疗）。</strong>它是各国指南的一致首选，长期效果优于安眠药。</li>
+      <li><strong>先拆三件事：酒精、咖啡因、醒来看表。</strong>这三件是「3 点醒」最高频、也最容易改的维持因素。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ 02 ============ -->
+<div class="section animate-on-scroll">
+  <h2>02 · 一夜睡眠的真实结构</h2>
+
+  <div class="glass-card">
+    <p>睡眠不是「一条直线睡到天亮」，而是一夜 4–6 个周期、每个约 90 分钟的波浪。前两个周期深睡占大头，后两个周期 REM 占大头。所以：<strong>前半夜决定「睡够没」，后半夜决定「醒没醒」。</strong></p>
+
+    <svg viewBox="0 0 860 300" style="width:100%;height:auto;display:block;margin:10px 0 4px" role="img" aria-label="一夜睡眠结构示意图">
+      <rect x="442" y="25" width="16" height="225" fill="rgba(220,38,38,0.08)"/>
+      <line x1="450" y1="25" x2="450" y2="250" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7"/>
+      <g stroke="#cbd5e1" stroke-dasharray="4 4" stroke-width="1">
+        <line x1="70" y1="45" x2="830" y2="45"/>
+        <line x1="70" y1="95" x2="830" y2="95"/>
+        <line x1="70" y1="145" x2="830" y2="145"/>
+        <line x1="70" y1="205" x2="830" y2="205"/>
+      </g>
+      <g font-size="12" fill="#64748b" text-anchor="end">
+        <text x="62" y="49">清醒</text>
+        <text x="62" y="99">REM</text>
+        <text x="62" y="149">浅睡</text>
+        <text x="62" y="209">深睡</text>
+      </g>
+      <polyline fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"
+        points="70,45 81,145 100,205 170,205 184,145 198,95 217,145 255,205 312,205 322,145 346,95 360,145 384,205 426,205 436,145 450,45 460,145 493,95 512,145 545,200 583,145 607,95 626,145 678,95 692,145 706,45 716,145 745,95 773,145 820,45 830,45"/>
+      <g font-size="11" fill="#94a3b8" text-anchor="middle">
+        <text x="70" y="272">23:00</text>
+        <text x="165" y="272">00:00</text>
+        <text x="260" y="272">01:00</text>
+        <text x="355" y="272">02:00</text>
+        <text x="450" y="272">03:00</text>
+        <text x="545" y="272">04:00</text>
+        <text x="640" y="272">05:00</text>
+        <text x="735" y="272">06:00</text>
+        <text x="830" y="272">07:00</text>
+      </g>
+      <text x="462" y="42" font-size="13" font-weight="700" fill="#dc2626">03:00 觉醒窗口</text>
+      <text x="462" y="62" font-size="12" fill="#64748b">深睡耗尽 + 体温回升 + 皮质醇上行</text>
+      <text x="462" y="80" font-size="12" fill="#64748b">三重叠加，整夜最脆弱的时刻</text>
+    </svg>
+    <p style="font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:16px">示意图，非个人实测数据</p>
+
+    <p><strong>为什么偏偏是 3 点？</strong>因为这里同时发生三件事：</p>
+    <ul>
+      <li><strong>深睡额度用完了。</strong>慢波睡眠（N3）主要集中在前 2 个周期，到 3 点左右占比已经很低，剩下的多是浅睡（N1/N2）和 REM，唤醒阈值最低。</li>
+      <li><strong>核心体温到了最低点并开始回升。</strong>体温下降是入睡的信号，回升则是「该起床了」的信号；被子太厚、室温太高，会把这个信号放大成「热醒」。</li>
+      <li><strong>皮质醇开始爬升。</strong>下丘脑-垂体-肾上腺轴在凌晨 2–3 点启动，为白天做准备；如果前一晚有酒精、压力或血糖波动，这个爬升会更陡。</li>
+    </ul>
+    <p>所以「3 点醒」本身不是故障，而是<strong>生理上最容易被叫醒的时段，恰好撞上了某个维持因素</strong>。要找的是那个「因素」，不是去消灭 3 点。</p>
+
+    <p><strong>还有一个不必焦虑的事实：</strong>深睡占比从 20 岁起就持续下降，大约每 10 年少 3 个百分点。所以同样睡 7 小时，40 岁的人比 20 岁的人更容易在后半夜醒——这是生理，不是病。</p>
+
+    <svg viewBox="0 0 860 290" style="width:100%;height:auto;display:block;margin:10px 0 4px" role="img" aria-label="深睡占比随年龄下降">
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="70" y1="230" x2="830" y2="230"/>
+        <line x1="70" y1="155" x2="830" y2="155" stroke-dasharray="4 4"/>
+        <line x1="70" y1="80" x2="830" y2="80" stroke-dasharray="4 4"/>
+      </g>
+      <g font-size="11" fill="#94a3b8" text-anchor="end">
+        <text x="62" y="234">0%</text><text x="62" y="159">10%</text><text x="62" y="84">20%</text>
+      </g>
+      <g fill="#2563eb">
+        <rect x="100" y="80" width="60" height="150" rx="5"/>
+        <rect x="220" y="102" width="60" height="128" rx="5"/>
+        <rect x="340" y="125" width="60" height="105" rx="5"/>
+        <rect x="460" y="148" width="60" height="82" rx="5"/>
+        <rect x="580" y="170" width="60" height="60" rx="5"/>
+        <rect x="700" y="192" width="60" height="38" rx="5"/>
+      </g>
+      <g font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">
+        <text x="130" y="70">20%</text><text x="250" y="92">17%</text><text x="370" y="115">14%</text>
+        <text x="490" y="138">11%</text><text x="610" y="160">8%</text><text x="730" y="182">5%</text>
+      </g>
+      <g font-size="12" fill="#64748b" text-anchor="middle">
+        <text x="130" y="252">20 岁</text><text x="250" y="252">30 岁</text><text x="370" y="252">40 岁</text>
+        <text x="490" y="252">50 岁</text><text x="610" y="252">60 岁</text><text x="730" y="252">70 岁</text>
+      </g>
+      <text x="500" y="40" font-size="12" fill="#dc2626">趋势：每 10 年约 −3 个百分点</text>
+      <text x="430" y="275" font-size="12" fill="#94a3b8" text-anchor="middle">深睡（N3）占整夜睡眠的比例 · 群体趋势示意</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ============ 03 ============ -->
+<div class="section animate-on-scroll">
+  <h2>03 · 六种「3 点醒」分型</h2>
+
+  <div class="glass-card">
+    <p>同样是 3 点醒，机制不同，对策完全不同。先对号入座，别一上来就买褪黑素。</p>
+    <table>
+      <thead>
+        <tr><th style="width:16%">类型</th><th style="width:34%">醒来时的样子</th><th style="width:22%">首要排查</th><th style="width:28%">一句话对策</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>生理性变浅</strong></td><td>翻个身又睡，白天精神尚可，只是记得醒过</td><td>年龄、睡眠时长</td><td>不用治，别把它当病</td></tr>
+        <tr><td><strong>酒精回弹</strong></td><td>前半夜睡得很沉，3 点后心跳快、口渴、难再入睡</td><td>睡前 3 小时内是否饮酒</td><td>睡前 3 小时不喝，当晚卧室调凉</td></tr>
+        <tr><td><strong>时相前移</strong></td><td>21–22 点就困，3–4 点彻底清醒，白天不困</td><td>起床时间、晨光暴露</td><td>固定晚起一点点 + 傍晚补光，别早起</td></tr>
+        <tr><td><strong>反刍焦虑</strong></td><td>一醒脑子就开始算账、想明天，越躺越清醒</td><td>睡前是否复盘、看手机</td><td>傍晚「担忧时间」+ 床边纸笔 + 20 分钟离床</td></tr>
+        <tr><td><strong>呼吸暂停</strong></td><td>打鼾、憋醒、口干、晨起头痛、白天犯困</td><td>STOP-BANG、室友证言</td><td>做睡眠监测（PSG），别自行吃安眠药</td></tr>
+        <tr><td><strong>夜尿型</strong></td><td>被尿憋醒，之后难再睡；白天也尿频</td><td>睡前饮水、前列腺、血糖</td><td>水分前置，睡前 2 小时限水</td></tr>
+      </tbody>
+    </table>
+    <p><strong>一个 10 秒自测：</strong>醒来后 5 分钟内能迷迷糊糊再睡回去吗？能 → 多半是生理性/环境因素；不能，而且脑子清醒得能开会 → 优先按「反刍」和「时相」处理。</p>
+  </div>
+</div>
+
+<!-- ============ 04 ============ -->
+<div class="section animate-on-scroll">
+  <h2>04 · 三个隐形杀手</h2>
+
+  <div class="glass-card card-purple">
+    <h3>① 咖啡因：不减慢入睡，但会把睡眠「变浅」</h3>
+    <p>咖啡因的半衰期约 3–7 小时（平均 5 小时）。下午 2 点喝一杯 200mg 的美式，晚上 11 点体内还剩约 58mg，凌晨 3 点还剩约 33mg——它一直在占着腺苷受体，让你「睡得着但睡不沉」。</p>
+
+    <svg viewBox="0 0 860 300" style="width:100%;height:auto;display:block;margin:10px 0 4px" role="img" aria-label="咖啡因清除曲线">
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="70" y1="250" x2="830" y2="250"/>
+        <line x1="70" y1="155" x2="830" y2="155" stroke-dasharray="4 4"/>
+        <line x1="70" y1="60" x2="830" y2="60" stroke-dasharray="4 4"/>
+      </g>
+      <g font-size="11" fill="#94a3b8" text-anchor="end">
+        <text x="62" y="254">0</text>
+        <text x="62" y="159">100</text>
+        <text x="62" y="64">200mg</text>
+      </g>
+      <polyline fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"
+        points="70,60 154,106 239,142 323,168 408,188 492,204 576,215 661,223 745,230 830,235"/>
+      <g fill="#7c3aed">
+        <circle cx="70" cy="60" r="4"/><circle cx="450" cy="195" r="5"/><circle cx="619" cy="219" r="5"/>
+      </g>
+      <line x1="450" y1="195" x2="450" y2="250" stroke="#7c3aed" stroke-dasharray="3 3" opacity="0.5"/>
+      <line x1="619" y1="219" x2="619" y2="250" stroke="#dc2626" stroke-dasharray="3 3" opacity="0.5"/>
+      <text x="450" y="184" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="middle">23:00 剩 58mg</text>
+      <text x="619" y="210" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">03:00 剩 33mg</text>
+      <g font-size="11" fill="#94a3b8" text-anchor="middle">
+        <text x="70" y="272">14:00</text><text x="197" y="272">17:00</text><text x="324" y="272">20:00</text>
+        <text x="450" y="272">23:00</text><text x="577" y="272">02:00</text><text x="704" y="272">05:00</text><text x="830" y="272">08:00</text>
+      </g>
+    </svg>
+    <p style="font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:14px">按 200mg、半衰期 5 小时计算的理论曲线</p>
+
+    <p><strong>怎么改：</strong>中午 12 点后不碰咖啡、浓茶、可乐、能量饮料；对咖啡因敏感的人把 cutoff 提前到上午 10 点。别忽略隐形来源：部分感冒药、止痛片、黑巧克力、奶茶。</p>
+  </div>
+
+  <div class="glass-card card-purple">
+    <h3>② 酒精：前半夜的「助眠」，后半夜的「拆台」</h3>
+    <p>酒精会让前半夜的深睡增加、REM 被压制，所以「喝完倒头就睡」是真的；但 3–5 小时后它代谢掉，身体出现<strong>反跳性觉醒</strong>：心率上升、交感兴奋、出汗、口渴，REM 报复性反弹，睡眠被切碎。它还会松弛上气道，让打鼾和呼吸暂停更重。</p>
+    <p><strong>怎么改：</strong>睡前 3 小时不饮酒；应酬无法避免时，控制在 1 个标准杯以内，当晚卧室调凉 1–2℃、尽量侧卧，并把「第二天 3 点醒」当成预期而不是意外。</p>
+  </div>
+
+  <div class="glass-card card-purple">
+    <h3>③ 温度：最被低估的那个变量</h3>
+    <p>入睡需要核心体温下降 0.5–1℃。卧室 18–20℃、被子透气，是最容易做到、也最常被忽略的一条。睡前 1–1.5 小时洗温水澡（不是泡到出汗）反而助眠——靠的是出浴后的散热，不是「泡热了」。</p>
+    <p>到了凌晨 3 点，体温从最低点开始回升，如果被子太厚、室温高于 24℃、或者穿着厚睡衣，身体散不出去热，就会以「醒」的形式报警。<strong>先调温度，再谈别的。</strong></p>
+  </div>
+</div>
+
+<!-- ============ 05 ============ -->
+<div class="section animate-on-scroll">
+  <h2>05 · 网友经验审计：哪些能抄，哪些别抄</h2>
+
+  <div class="glass-card">
+    <p>截图里三位网友（楼主、39 岁的「得慢慢来呀」、以及那位苹果睡眠评分 92 的朋友）给了不少一手经验。逐条对照证据后，结论是：<strong>行为层面的经验大多靠谱，但「病因解释」经常跑偏。</strong></p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin:26px 0">
+      <div style="padding:26px;border-radius:18px;background:rgba(5,150,105,0.07);border:2px solid rgba(5,150,105,0.35)">
+        <h4 style="color:#047857;font-size:19px;margin-bottom:14px">✓ 值得抄的 5 条</h4>
+        <ul style="list-style:none">
+          <li style="padding:10px 0;border-bottom:1px solid rgba(5,150,105,0.15)"><strong>醒了不看表、不看手机</strong>：CBT-I 的核心，切断「确认—焦虑」回路</li>
+          <li style="padding:10px 0;border-bottom:1px solid rgba(5,150,105,0.15)"><strong>午睡 ≤20 分钟，且 15:00 前</strong>：避免削弱夜间睡眠压力</li>
+          <li style="padding:10px 0;border-bottom:1px solid rgba(5,150,105,0.15)"><strong>白天喝够、睡前 2 小时限水</strong>：减少夜尿型觉醒</li>
+          <li style="padding:10px 0;border-bottom:1px solid rgba(5,150,105,0.15)"><strong>每天 30 分钟快走/慢跑</strong>：增加慢波睡眠，但睡前 3 小时别剧烈运动</li>
+          <li style="padding:10px 0"><strong>固定起床时间，不赖床</strong>：比固定入睡时间重要十倍</li>
+        </ul>
+      </div>
+      <div style="padding:26px;border-radius:18px;background:rgba(220,38,38,0.06);border:2px solid rgba(220,38,38,0.3)">
+        <h4 style="color:#b91c1c;font-size:19px;margin-bottom:14px">✗ 别照搬的 4 条</h4>
+        <ul style="list-style:none">
+          <li style="padding:10px 0;border-bottom:1px solid rgba(220,38,38,0.12)"><strong>「上火」叙事</strong>：不是医学诊断。吃辣后半夜醒，本质是辛辣 + 晚餐过饱 + 可能饮酒导致的胃食管反流与交感兴奋</li>
+          <li style="padding:10px 0;border-bottom:1px solid rgba(220,38,38,0.12)"><strong>「必须睡够 8 小时」</strong>：成人区间是 7–9 小时，个体差异很大；盯着 8 小时反而制造焦虑</li>
+          <li style="padding:10px 0;border-bottom:1px solid rgba(220,38,38,0.12)"><strong>「喝点酒好睡」</strong>：前半夜的错觉，代价是后半夜的碎片化</li>
+          <li style="padding:10px 0"><strong>盯着手表睡眠评分</strong>：越看数字越焦虑，睡眠反而更差，这叫「orthosomnia（睡眠数据焦虑）」</li>
+        </ul>
+      </div>
+    </div>
+
+    <p><strong>特别说一句「周末补觉」：</strong>周六睡到中午，等于每周给自己一次 2–3 小时的「社交时差」，周一早晨的痛苦就是这么来的。补觉可以，但起床时间浮动别超过 1 小时。</p>
+  </div>
+</div>
+
+<!-- ============ 06 ============ -->
+<div class="section animate-on-scroll">
+  <h2>06 · CBT-I：比补剂强得多的五步法</h2>
+
+  <div class="glass-card card-success">
+    <p>CBT-I 不是「放松技巧」，而是一套<strong>重建「床 = 睡觉」条件反射</strong>的行为方案。指南里它是一线治疗，疗程通常 4–8 周，效果在停止后仍能维持。核心就五步：</p>
+
+    <h3>第 1 步：固定起床时间（锚点）</h3>
+    <p>不管昨晚几点睡、醒了几次，每天早上同一时间起床，误差不超过 30 分钟。这是把生物钟重新「锚住」的唯一办法。起床后 30 分钟内见 10–20 分钟自然光（阴天也有用），晚上提前 1 小时调暗灯光。</p>
+
+    <h3>第 2 步：睡眠限制（先把床「压缩」，再逐步放开）</h3>
+    <p>很多人第一反应是「早点上床补觉」，这恰恰是错的：卧床 9 小时只睡 6 小时，睡眠效率只有 67%，床就变成了「清醒的地方」。正确做法是先把卧床时间压到接近实际睡眠时间，效率上来后再每周加回 15–30 分钟。</p>
+
+    <svg viewBox="0 0 860 320" style="width:100%;height:auto;display:block;margin:10px 0 4px" role="img" aria-label="睡眠限制示意">
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="70" y1="250" x2="830" y2="250"/>
+        <line x1="70" y1="150" x2="830" y2="150" stroke-dasharray="4 4"/>
+        <line x1="70" y1="50" x2="830" y2="50" stroke-dasharray="4 4"/>
+      </g>
+      <g font-size="11" fill="#94a3b8" text-anchor="end">
+        <text x="62" y="254">0h</text><text x="62" y="154">5h</text><text x="62" y="54">10h</text>
+      </g>
+      <g>
+        <rect x="120" y="70" width="55" height="180" fill="#bfdbfe" rx="6"/>
+        <rect x="120" y="130" width="55" height="120" fill="#2563eb" rx="6"/>
+        <rect x="330" y="110" width="55" height="140" fill="#bfdbfe" rx="6"/>
+        <rect x="330" y="126" width="55" height="124" fill="#2563eb" rx="6"/>
+        <rect x="540" y="100" width="55" height="150" fill="#bfdbfe" rx="6"/>
+        <rect x="540" y="112" width="55" height="138" fill="#2563eb" rx="6"/>
+        <rect x="750" y="90" width="55" height="160" fill="#bfdbfe" rx="6"/>
+        <rect x="750" y="102" width="55" height="148" fill="#2563eb" rx="6"/>
+      </g>
+      <g font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">
+        <text x="147" y="62">效率 67%</text>
+        <text x="357" y="102">效率 89%</text>
+        <text x="567" y="92">效率 92%</text>
+        <text x="777" y="82">效率 93%</text>
+      </g>
+      <g font-size="12" fill="#64748b" text-anchor="middle">
+        <text x="147" y="272">现状</text>
+        <text x="357" y="272">第 1–2 周</text>
+        <text x="567" y="272">第 3–4 周</text>
+        <text x="777" y="272">第 5–6 周</text>
+      </g>
+      <g font-size="12" fill="#475569">
+        <rect x="250" y="296" width="12" height="12" fill="#bfdbfe"/><text x="268" y="306">卧床时间</text>
+        <rect x="380" y="296" width="12" height="12" fill="#2563eb"/><text x="398" y="306">实际睡眠</text>
+      </g>
+    </svg>
+    <p style="font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:14px">睡眠效率 = 实际睡着时间 ÷ 卧床时间 × 100%，目标 ≥85%</p>
+
+    <h3>第 3 步：刺激控制（把「床」和「清醒」解绑）</h3>
+    <ul>
+      <li>床只用来睡觉（和性生活），不刷手机、不看书、不想事情。</li>
+      <li>躺下约 20 分钟睡不着，<strong>起床离开卧室</strong>，到暗光下做无聊的事（纸质书、叠衣服），有困意再回床。</li>
+      <li>夜里醒了也一样：不看表、不看手机；20 分钟睡不着就离床。</li>
+      <li>闹钟放远一点，别让「看时间」变成条件反射。</li>
+    </ul>
+
+    <h3>第 4 步：认知重构（改掉三句口头禅）</h3>
+    <p>「今晚必须睡够 8 小时，否则明天就完了」→ 一晚没睡好不会垮，第二晚身体会自己补。 「躺在床上才算休息」→ 躺着焦虑比离床更耗人。「睡不着是我的错」→ 失眠是生理 + 行为的组合，不是意志力问题。</p>
+
+    <h3>第 5 步：放松训练（辅助，不是主角）</h3>
+    <p>4-7-8 呼吸（吸 4 秒、屏 7 秒、呼 8 秒，做 4 轮）、渐进式肌肉放松、身体扫描。证据等级不如前四步，但对「反刍型」有帮助。别在睡不着时硬做，越做越急反而更清醒。</p>
+  </div>
+</div>
+
+<!-- ============ 07 ============ -->
+<div class="section animate-on-scroll">
+  <h2>07 · 睡前 90 分钟脚本</h2>
+
+  <div class="glass-card">
+    <p>不用一次改十件事，先照这个时间表跑一周。核心逻辑是：<strong>把「该睡了」从一句话变成一个可执行的流程。</strong></p>
+    <table>
+      <thead><tr><th style="width:16%">时间</th><th style="width:44%">动作</th><th style="width:40%">为什么</th></tr></thead>
+      <tbody>
+        <tr><td>21:30</td><td>关大灯，只留暖光/落地灯</td><td>光是最强的生物钟信号，暖光让褪黑素开始分泌</td></tr>
+        <tr><td>22:00</td><td>最后一次喝水；之后只抿一小口</td><td>减少夜尿型觉醒，又避免半夜口渴</td></tr>
+        <tr><td>22:10</td><td>温水澡 10–15 分钟（不是烫澡）</td><td>出浴后核心体温下降，是天然的「入睡开关」</td></tr>
+        <tr><td>22:30</td><td>纸质书 / 拉伸 / 听轻音乐；不处理工作</td><td>给大脑一个「今天结束了」的明确信号</td></tr>
+        <tr><td>22:50</td><td>手机、平板移出卧室；闹钟背对你</td><td>切断「再看一眼」和「看表—焦虑」两条路径</td></tr>
+        <tr><td>23:00</td><td>上床；20 分钟睡不着就离床</td><td>让床重新和「睡着」绑定，而不是和「努力」绑定</td></tr>
+        <tr><td>06:30</td><td>固定起床，拉开窗帘，出门见光 10 分钟</td><td>用晨光把生物钟往前锚，晚上自然更早困</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--text-muted)">时间可以按你的作息整体平移，关键是<strong>顺序和间隔</strong>，不是这几个具体钟点。</p>
+  </div>
+</div>
+
+<!-- ============ 08 ============ -->
+<div class="section animate-on-scroll">
+  <h2>08 · 14 天实验：只改三件事</h2>
+
+  <div class="glass-card card-info">
+    <p>一次改太多，你分不清是哪一条起了作用。这两周只做三件：</p>
+    <ul>
+      <li><strong>固定起床时间</strong>（含周末，误差 ≤30 分钟）。</li>
+      <li><strong>睡前 3 小时不进食、不饮酒；中午 12 点后无咖啡因。</strong></li>
+      <li><strong>醒了不看表</strong>；20 分钟睡不着就离床。</li>
+    </ul>
+    <p>每天晚上花 30 秒填一行，别追求完美，追求「连续」。</p>
+    <table>
+      <thead><tr><th>日期</th><th>上床</th><th>入睡估计</th><th>夜醒次数</th><th>最长清醒</th><th>起床</th><th>白天困倦 1–5</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>12-11</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>12-12</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>12-13</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>12-14</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>12-15</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>12-16</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>12-17</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p><strong>两周后怎么判读：</strong>看三个数——夜醒次数是否下降、最长清醒时间是否缩短到 20 分钟内、白天困倦是否 ≤2 分。只要有一个改善，就继续；三个都没动，再考虑加「睡眠限制」或就医。</p>
+  </div>
+</div>
+
+<!-- ============ 09 ============ -->
+<div class="section animate-on-scroll">
+  <h2>09 · 补剂与药物的真话</h2>
+
+  <div class="glass-card">
+    <table>
+      <thead><tr><th style="width:22%">手段</th><th style="width:16%">证据等级</th><th style="width:26%">对「半夜醒」</th><th style="width:36%">建议</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CBT-I</strong></td><td>A（一线）</td><td>强，直击维持因素</td><td>首选；可面对面，也可用数字 CBT-I</td></tr>
+        <tr><td><strong>褪黑素</strong></td><td>B</td><td>弱（主要管入睡与时相）</td><td>0.5–1mg，睡前 1–2 小时；别买 5–10mg 高剂量</td></tr>
+        <tr><td><strong>镁 / 甘氨酸</strong></td><td>C</td><td>很弱</td><td>可试 2 周，无效就停，别长期堆补剂</td></tr>
+        <tr><td><strong>酒精</strong></td><td>F（有害）</td><td>加重后半夜觉醒</td><td>不要用来助眠</td></tr>
+        <tr><td><strong>Z 药 / 苯二氮</strong></td><td>B（短期）</td><td>不解决维持问题</td><td>不自行长期用；依赖、跌倒、次日昏沉</td></tr>
+        <tr><td><strong>CBD / 各类「助眠软糖」</strong></td><td>D</td><td>证据不足</td><td>不推荐，成分与剂量都不稳定</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:14px;color:var(--text-muted)">一句话：<strong>补剂是配菜，CBT-I 是主菜。</strong>如果只能做一件事，做 CBT-I。</p>
+  </div>
+</div>
+
+<!-- ============ 10 ============ -->
+<div class="section animate-on-scroll">
+  <h2>10 · 什么时候该去医院</h2>
+
+  <div class="glass-card" style="border-left:4px solid #dc2626">
+    <p>下面任何一条命中，别硬扛，直接挂<strong>睡眠专科 / 呼吸科睡眠门诊 / 神经内科</strong>：</p>
+    <ul>
+      <li><strong>打鼾响 + 憋醒 + 白天开会或开车犯困</strong> → 做多导睡眠监测（PSG），排除阻塞性睡眠呼吸暂停（OSA）。这是最容易被漏诊的一类。</li>
+      <li><strong>凌晨 3–4 点醒后彻底睡不着，同时情绪低落、兴趣减退</strong> → 做情绪量表。早醒是抑郁的生物学标记之一。</li>
+      <li><strong>心慌、手抖、怕热、体重下降</strong> → 查甲功。</li>
+      <li><strong>夜尿 ≥2 次且白天也尿频</strong> → 查前列腺 / 血糖。</li>
+      <li><strong>每周 ≥3 晚、持续 ≥3 个月、白天功能受影响</strong> → 已符合慢性失眠诊断，直接上 CBT-I 或专科。</li>
+    </ul>
+    <p><strong>简化版 STOP-BANG（自查）：</strong>打鼾响？白天困？有人看到你憋气？有高血压？BMI 偏高？年龄 &gt;50？颈围粗？男性？——命中 3 项以上，OSA 风险升高，建议做监测。</p>
+  </div>
+</div>
+
+<!-- ============ 11 ============ -->
+<div class="section animate-on-scroll">
+  <h2>11 · 结合你的健康档案</h2>
+
+  <div class="glass-card card-purple">
+    <p>你最近在记家庭血压和 CGM，这两件事和睡眠是强耦合的，所以单独说一段（不构成诊疗建议）：</p>
+    <ul>
+      <li><strong>血压：</strong>睡眠片段化会抬高晨峰、增加「非杓型」风险。你的记录里晨起出现过 128/81、睡前舒张压到过 84–86，已经贴着家庭标准上限。把睡眠效率提上去，对晨峰的作用可能比换药更直接——但<strong>不能替代现有用药</strong>。</li>
+      <li><strong>血糖：</strong>一夜醒两次 = 交感兴奋 + 皮质醇上行，晨起空腹血糖和 CGM 夜间曲线都会被抬高。先把睡眠稳住，再判断是不是「黎明现象」，否则容易误判。</li>
+      <li><strong>窦性心动过缓 55：</strong>运动人群很常见，夜间 54 也符合迷走张力升高。但如果伴随憋醒、长间歇、白天极度困倦，需要 PSG 排除呼吸暂停相关的心动过缓。</li>
+      <li><strong>血脂与斑块：</strong>睡眠不足会加重炎症、胰岛素抵抗和食欲激素紊乱。睡好觉不是「养生」，是他汀之外的基础治疗之一。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ 12 ============ -->
+<div class="section animate-on-scroll">
+  <h2>12 · 一页行动卡</h2>
+
+  <div class="glass-card card-success">
+    <h3>今晚就能做的 3 件</h3>
+    <ul>
+      <li>把手机充电器移到卧室外，闹钟转过去。</li>
+      <li>睡前 3 小时不进食、不喝酒；今晚的咖啡因到此为止。</li>
+      <li>把卧室温度调到 18–20℃，换一床薄一点的被子。</li>
+    </ul>
+    <h3>本周要做的 3 件</h3>
+    <ul>
+      <li>定一个固定起床时间，写进日历，周末也执行。</li>
+      <li>醒来不看表；20 分钟睡不着就离床，到客厅暗光下坐着。</li>
+      <li>每天 30 分钟快走或慢跑，别安排在睡前 3 小时内。</li>
+    </ul>
+    <h3>两周后复盘</h3>
+    <ul>
+      <li>夜醒次数、最长清醒时间、白天困倦三项，哪项动了？</li>
+      <li>如果都没动，考虑睡眠限制（把卧床时间压到 7 小时左右）或直接看睡眠专科。</li>
+      <li>如果动了，别急着加码，再稳两周——行为改变最怕「刚好一点就全改回去」。</li>
+    </ul>
+    <p style="margin-top:16px"><strong>最后一句：</strong>3 点醒不可怕，可怕的是醒了之后那套「看表 → 算时间 → 焦虑 → 更睡不着」的操作。把这几步拆掉，多数人 2–4 周就能明显改善。</p>
+  </div>
+</div>
+
+<div style="text-align: center; margin: 40px 0;">
+  <button class="export-btn" onclick="window.print()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+      <polyline points="14 2 14 8 20 8"></polyline>
+    </svg>
+    导出为 PDF
+  </button>
+</div>
+
+<div class="footer">
+  <p><strong>资料来源：</strong>美国睡眠医学会（AASM）/ 睡眠研究学会（SRS）成人睡眠时长共识；美国医师协会（ACP）2016 慢性失眠指南（CBT-I 一线推荐）；AASM 行为治疗失眠指南；Matthew Walker《Why We Sleep》（科普，部分数据存在争议，本报告仅取其机制框架）。</p>
+  <p style="margin-top:10px"><strong>免责声明：</strong>本报告为健康科普与行为管理建议，不构成诊断或处方。涉及药物调整、OSA 筛查、情绪问题，请面诊专科医生。</p>
+  <p style="margin-top:10px;letter-spacing:2px">MR.牛 · 2026-12-11 · 杭州</p>
+</div>
+
+</div>
+
+<div class="theme-toggle" id="themeToggle">
+  <div class="swatches">
+  <button class="theme-btn" data-theme="galaxy" style="background: linear-gradient(135deg, #0d1117, #7c3aed)" title="银河"></button>
+  <button class="theme-btn" data-theme="ocean" style="background: linear-gradient(135deg, #0a1929, #00e5ff)" title="深海"></button>
+  <button class="theme-btn" data-theme="lavender" style="background: linear-gradient(135deg, #150a1a, #a855f7)" title="薰衣草"></button>
+  <button class="theme-btn" data-theme="rose" style="background: linear-gradient(135deg, #1a0a10, #f43f5e)" title="玫瑰"></button>
+  <button class="theme-btn" data-theme="golden" style="background: linear-gradient(135deg, #1a150a, #fbbf24)" title="黄金"></button>
+  <button class="theme-btn" data-theme="morandi" style="background: linear-gradient(135deg, #e8e0d8, #8b6f5e)" title="莫兰迪"></button>
+  <button class="theme-btn active" data-theme="snow" style="background: linear-gradient(135deg, #f0f4f8, #2563eb)" title="雪白"></button>
+  <button class="theme-btn" data-theme="cream" style="background: linear-gradient(135deg, #fef7e7, #b45309)" title="奶油"></button>
+  <button class="theme-btn" data-theme="mint" style="background: linear-gradient(135deg, #ecfdf5, #059669)" title="薄荷"></button>
+  <button class="theme-btn" data-theme="sky" style="background: linear-gradient(135deg, #eef6ff, #0369a1)" title="天空"></button>
+  <button class="theme-btn" data-theme="rococo" style="background: linear-gradient(135deg, #fdf0f5, #be185d)" title="洛可可"></button>
+  <button class="theme-btn" data-theme="dunhuang" style="background: linear-gradient(135deg, #faf5ef, #c23b22)" title="敦煌"></button>
+  </div>
+  <button class="theme-fab" id="themeFab" aria-expanded="false">🎨 配色</button>
+</div>
+
+<script>
+const themes = {
+  galaxy: { '--bg-main': '#0d1117', '--primary': '#7c3aed', '--secondary': '#06b6d4', '--accent': '#f59e0b', '--error': '#ef4444', '--border-color': 'rgba(124,58,237,0.5)', '--text-primary': '#e0e7ff', '--text-secondary': '#c7d2fe', '--text-muted': 'rgba(224,231,255,0.6)', '--glow-color': 'rgba(124,58,237,0.4)', cardBg: [13,17,23] },
+  ocean: { '--bg-main': '#0a1929', '--primary': '#00e5ff', '--secondary': '#00bfa5', '--accent': '#ff6d00', '--error': '#ff1744', '--border-color': 'rgba(0,229,255,0.5)', '--text-primary': '#e0f7fa', '--text-secondary': '#b2ebf2', '--text-muted': 'rgba(224,247,250,0.6)', '--glow-color': 'rgba(0,229,255,0.4)', cardBg: [10,25,41] },
+  lavender: { '--bg-main': '#1a0e2e', '--primary': '#e040fb', '--secondary': '#ff80ab', '--accent': '#64ffda', '--error': '#ff5252', '--border-color': 'rgba(224,64,251,0.5)', '--text-primary': '#f3e5f5', '--text-secondary': '#e1bee7', '--text-muted': 'rgba(243,229,245,0.6)', '--glow-color': 'rgba(224,64,251,0.4)', cardBg: [26,14,46] },
+  rose: { '--bg-main': '#2d0a1a', '--primary': '#ff1744', '--secondary': '#d500f9', '--accent': '#ffea00', '--error': '#d50000', '--border-color': 'rgba(255,23,68,0.5)', '--text-primary': '#fce4ec', '--text-secondary': '#f8bbd0', '--text-muted': 'rgba(252,228,236,0.6)', '--glow-color': 'rgba(255,23,68,0.4)', cardBg: [45,10,26] },
+  golden: { '--bg-main': '#1a1508', '--primary': '#f0c040', '--secondary': '#d4a020', '--accent': '#e8b830', '--error': '#dc3545', '--border-color': 'rgba(240,192,64,0.5)', '--text-primary': '#fff8e1', '--text-secondary': '#ffe082', '--text-muted': 'rgba(255,248,225,0.6)', '--glow-color': 'rgba(240,192,64,0.4)', cardBg: [26,21,8] },
+  morandi: { '--bg-main': '#e8e0d8', '--primary': '#8b6f5e', '--secondary': '#a0937d', '--accent': '#c97b6b', '--error': '#b5453a', '--border-color': 'rgba(139,111,94,0.4)', '--text-primary': '#3d2e24', '--text-secondary': '#5a4a3e', '--text-muted': 'rgba(61,46,36,0.6)', '--glow-color': 'rgba(139,111,94,0.3)', cardBg: [248,244,240] },
+  snow: { '--bg-main': '#f0f4f8', '--primary': '#2563eb', '--secondary': '#7c3aed', '--accent': '#0891b2', '--error': '#dc2626', '--border-color': 'rgba(37,99,235,0.3)', '--text-primary': '#0f172a', '--text-secondary': '#334155', '--text-muted': 'rgba(15,23,42,0.6)', '--glow-color': 'rgba(37,99,235,0.2)', cardBg: [255,255,255] },
+  cream: { '--bg-main': '#fef7e7', '--primary': '#b45309', '--secondary': '#92400e', '--accent': '#dc2626', '--error': '#991b1b', '--border-color': 'rgba(180,83,9,0.3)', '--text-primary': '#451a03', '--text-secondary': '#78350f', '--text-muted': 'rgba(69,26,3,0.6)', '--glow-color': 'rgba(180,83,9,0.2)', cardBg: [255,251,235] },
+  mint: { '--bg-main': '#ecfdf5', '--primary': '#059669', '--secondary': '#0d9488', '--accent': '#d946ef', '--error': '#dc2626', '--border-color': 'rgba(5,150,105,0.3)', '--text-primary': '#064e3b', '--text-secondary': '#065f46', '--text-muted': 'rgba(6,78,59,0.6)', '--glow-color': 'rgba(5,150,105,0.2)', cardBg: [240,253,244] },
+  sky: { '--bg-main': '#eef6ff', '--primary': '#0369a1', '--secondary': '#1d4ed8', '--accent': '#ea580c', '--error': '#dc2626', '--border-color': 'rgba(3,105,161,0.3)', '--text-primary': '#0c1e3a', '--text-secondary': '#1e3a5f', '--text-muted': 'rgba(12,30,58,0.6)', '--glow-color': 'rgba(3,105,161,0.2)', cardBg: [240,249,255] },
+  rococo: { '--bg-main': '#fdf0f5', '--primary': '#be185d', '--secondary': '#9d174d', '--accent': '#a855f7', '--error': '#e11d48', '--border-color': 'rgba(190,24,93,0.4)', '--text-primary': '#500724', '--text-secondary': '#831843', '--text-muted': 'rgba(80,7,36,0.6)', '--glow-color': 'rgba(190,24,93,0.3)', cardBg: [255,245,250] },
+  dunhuang: { '--bg-main': '#faf5ef', '--primary': '#c23b22', '--secondary': '#1e8c6e', '--accent': '#d4a017', '--error': '#b91c1c', '--border-color': 'rgba(194,59,34,0.4)', '--text-primary': '#3d1f0a', '--text-secondary': '#5a3520', '--text-muted': 'rgba(61,31,10,0.6)', '--glow-color': 'rgba(194,59,34,0.3)', cardBg: [255,250,245] }
+};
+
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const theme = themes[btn.dataset.theme];
+    if (theme) {
+      Object.entries(theme).forEach(([key, value]) => { if (key !== 'cardBg') document.documentElement.style.setProperty(key, value); });
+      if (theme.cardBg) {
+        document.documentElement.style.setProperty('--card-bg-r', theme.cardBg[0]);
+        document.documentElement.style.setProperty('--card-bg-g', theme.cardBg[1]);
+        document.documentElement.style.setProperty('--card-bg-b', theme.cardBg[2]);
+      }
+      document.body.style.background = theme['--bg-main'];
+    }
+  });
+});
+
+const toggleEl = document.getElementById('themeToggle');
+const fabEl = document.getElementById('themeFab');
+if (fabEl) {
+  fabEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = toggleEl.classList.toggle('open');
+    fabEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => {
+    if (!toggleEl.contains(e.target)) { toggleEl.classList.remove('open'); fabEl.setAttribute('aria-expanded', 'false'); }
+  });
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
